@@ -88,8 +88,13 @@ oriz-story-dice/
 
 ## Quick start
 
+Use Node.js 22.23.4 or newer. CI installs the committed lockfile and runs tests
+and the static build before deployment. Shared packages resolve from npm rather
+than a sibling checkout. The scoped Miniflare `ws` override selects 8.23.0+ to
+fix GHSA-37g9-w4hg-h9qr without changing Wrangler's major version.
+
 ```bash
-npm install          # Windows: append --legacy-peer-deps (pnpm skips @esbuild/win32-x64)
+npm ci --legacy-peer-deps # Install the committed dependency versions
 npm run dev          # local dev server
 npm run build        # static build → dist/
 npm test             # vitest — pure roll/codec logic
